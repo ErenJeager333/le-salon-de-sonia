@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Salon de Sonia — Coiffeur à Toulouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine:#4A1D2E;
+    --wine-deep:#2E1120;
+    --blush:#E7B8BE;
+    --sand:#F3E9E0;
+    --gold:#B98851;
+    --ink:#2A1B1F;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--wine-deep);
+    color:var(--sand);
+    font-family:'Work Sans', sans-serif;
+    font-weight:300;
+    line-height:1.6;
+  }
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:500; letter-spacing:-0.01em; }
+  a{color:inherit;}
+
+  /* HERO */
+  .hero{
+    min-height:92vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:6vw 8vw;
+    position:relative;
+    overflow:hidden;
+    background:radial-gradient(ellipse at 75% 20%, var(--wine) 0%, var(--wine-deep) 60%);
+  }
+  .eyebrow{
+    font-size:0.78rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--blush);
+    margin-bottom:1.8rem;
+    opacity:0.85;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 7vw, 5.2rem);
+    color:var(--sand);
+    max-width:14ch;
+  }
+  .hero h1 em{ font-style:italic; color:var(--blush); }
+  .hero p.lede{
+    max-width:38ch;
+    margin-top:1.8rem;
+    font-size:1.08rem;
+    color:#D9C4C9;
+  }
+  .hero-cta{
+    margin-top:2.6rem;
+    display:flex; gap:1rem; flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-block;
+    padding:0.9rem 1.8rem;
+    border-radius:2px;
+    font-size:0.92rem;
+    letter-spacing:0.03em;
+    text-decoration:none;
+    transition:all .25s ease;
+  }
+  .btn-primary{ background:var(--gold); color:var(--wine-deep); }
+  .btn-primary:hover{ background:#CFA06C; }
+  .btn-ghost{ border:1px solid rgba(243,233,224,0.35); color:var(--sand); }
+  .btn-ghost:hover{ border-color:var(--sand); }
+
+  /* the "one chair" signature strip */
+  .chair-strip{
+    position:absolute; right:6vw; top:50%; transform:translateY(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:0.6rem;
+    opacity:0.9;
+  }
+  .chair-strip .num{ font-family:'Fraunces', serif; font-size:1.1rem; color:var(--blush); }
+  .chair-strip .line{ width:1px; height:120px; background:linear-gradient(var(--blush), transparent); }
+  @media(max-width:760px){ .chair-strip{ display:none; } }
+
+  /* SECTION: concept */
+  .section{ padding:7vw 8vw; }
+  .concept{
+    background:var(--sand); color:var(--ink);
+  }
+  .concept .grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:4vw; align-items:start;
+  }
+  @media(max-width:760px){ .concept .grid{ grid-template-columns:1fr; } }
+  .concept h2{ font-size:clamp(1.8rem,3.4vw,2.6rem); }
+  .concept .num-label{
+    font-size:0.78rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--wine);
+    margin-bottom:1rem; display:block;
+  }
+  .concept p{ font-size:1.02rem; color:#4E3A3F; max-width:42ch; }
+
+  /* SERVICES */
+  .services{ background:var(--wine-deep); }
+  .services h2{ font-size:clamp(1.8rem,3.4vw,2.6rem); color:var(--sand); margin-bottom:3rem; }
+  .service-list{ display:flex; flex-direction:column; }
+  .service-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:1.6rem 0; border-top:1px solid rgba(231,184,190,0.2);
+    gap:1rem; flex-wrap:wrap;
+  }
+  .service-row:last-child{ border-bottom:1px solid rgba(231,184,190,0.2); }
+  .service-row .name{ font-family:'Fraunces', serif; font-size:1.35rem; color:var(--sand); }
+  .service-row .desc{ color:#C7A9AF; font-size:0.92rem; max-width:34ch; }
+  .service-row .price{ color:var(--gold); font-family:'Fraunces', serif; font-size:1.1rem; white-space:nowrap; }
+
+  /* GALLERY BAND */
+  .band{
+    background:var(--blush); color:var(--wine-deep);
+    padding:5vw 8vw; text-align:center;
+  }
+  .band h3{ font-size:clamp(1.6rem,3vw,2.2rem); max-width:26ch; margin:0 auto; }
+  .band p{ margin-top:1rem; color:#5C333F; font-size:0.95rem; }
+
+  /* CONTACT */
+  .contact{ background:var(--wine); color:var(--sand); }
+  .contact .grid{ display:grid; grid-template-columns:1.2fr 1fr; gap:4vw; }
+  @media(max-width:760px){ .contact .grid{ grid-template-columns:1fr; } }
+  .contact h2{ font-size:clamp(1.8rem,3.4vw,2.6rem); }
+  .info-line{ margin-top:1.6rem; font-size:1rem; }
+  .info-line span{ display:block; font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--blush); margin-bottom:0.3rem; }
+  .hours{ margin-top:2rem; border-top:1px solid rgba(243,233,224,0.2); padding-top:1.2rem; }
+  .hours .row{ display:flex; justify-content:space-between; font-size:0.92rem; padding:0.35rem 0; color:#E4CDD2; }
+
+  footer{
+    background:var(--wine-deep); color:#8E6E75; text-align:center;
+    padding:2.4rem 8vw; font-size:0.82rem; letter-spacing:0.03em;
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <span class="eyebrow">Salon de coiffure privé — Toulouse centre</span>
+    <h1>Une personne à la fois. <em>Toute son attention.</em></h1>
+    <p class="lede">Le Salon de Sonia, c'est un cocon cosy rue Clémence Isaure où l'on prend le temps de bien vous écouter, de bien vous couper, de bien vous conseiller.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="tel:0534307296">Prendre rendez-vous</a>
+      <a class="btn btn-ghost" href="#services">Voir les prestations</a>
+    </div>
+    <div class="chair-strip">
+      <span class="num">01</span>
+      <span class="line"></span>
+      <span style="font-size:0.72rem; letter-spacing:0.15em; color:#C7A9AF;">CLIENT·E</span>
+    </div>
+  </section>
+
+  <section class="section concept">
+    <div class="grid">
+      <div>
+        <span class="num-label">Le concept</span>
+        <h2>Pas de file d'attente. Pas de bruit de fond. Juste vous et Sonia.</h2>
+      </div>
+      <p>Ici, un seul fauteuil est occupé à la fois. Fini les rendez-vous expédiés entre deux clients : chaque coupe, chaque couleur, chaque balayage est pensé pour votre visage, vos cheveux, votre rythme de vie. C'est un salon à taille humaine, dans un cadre soigné et chaleureux, où l'on vous reçoit comme on reçoit chez soi.</p>
+    </div>
+  </section>
+
+  <section class="section services" id="services">
+    <h2>Prestations</h2>
+    <div class="service-list">
+      <div class="service-row">
+        <div><div class="name">Coupe & brushing</div><div class="desc">Diagnostic, coupe sur-mesure, coiffage adapté à votre texture de cheveux</div></div>
+        <div class="price">dès 38€</div>
+      </div>
+      <div class="service-row">
+        <div><div class="name">Coloration</div><div class="desc">Couvrance, patine ou couleur fantaisie — formulée pour votre cheveu</div></div>
+        <div class="price">dès 55€</div>
+      </div>
+      <div class="service-row">
+        <div><div class="name">Balayage / mèches</div><div class="desc">Ombré hair, balayage naturel ou contrasté</div></div>
+        <div class="price">dès 75€</div>
+      </div>
+      <div class="service-row">
+        <div><div class="name">Coiffure enfant</div><div class="desc">Coupes douces et patientes pour les petites têtes</div></div>
+        <div class="price">dès 18€</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h3>"Le meilleur coiffeur de Toulouse, et de loin."</h3>
+    <p>— Avis client, 5 étoiles</p>
+  </section>
+
+  <section class="section contact">
+    <div class="grid">
+      <div>
+        <h2>Venez comme vous êtes</h2>
+        <div class="info-line"><span>Adresse</span>7 Rue Clémence Isaure, 31000 Toulouse</div>
+        <div class="info-line"><span>Téléphone</span><a href="tel:0534307296">05 34 30 72 96</a></div>
+      </div>
+      <div class="hours">
+        <div class="row"><span>Lundi</span><span>10h – 18h</span></div>
+        <div class="row"><span>Mardi</span><span>10h – 19h</span></div>
+        <div class="row"><span>Mercredi</span><span>10h – 19h</span></div>
+        <div class="row"><span>Jeudi</span><span>11h – 21h</span></div>
+        <div class="row"><span>Vendredi</span><span>10h – 18h</span></div>
+        <div class="row"><span>Samedi / Dimanche</span><span>Fermé</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Le Salon de Sonia — 7 Rue Clémence Isaure, 31000 Toulouse · Maquette réalisée par Benoit Mouafo Nya Laly, développeur web</footer>
+
+</body>
+</html>
